@@ -5,6 +5,8 @@
   "standard_level": "ULTRA_FORMAL",
   "integrity": "ABSOLUTE",
 
+  "age_group_definition": "age_group is a developmental band, not a child's calendar age and not the age printed on a book cover. Children of the same age differ widely; the band describes the level of development that a book's measured properties suit. A cover age is chosen by the publisher and verified by nobody, and replacing it is the reason this standard exists. Where a cover age and an age_group differ for the same ISBN, that difference is expected and is not an error: the cover states who the book is sold to, the band states which stage of development its measured properties fit.",
+
   "references": {
     "skills": "public/api/skills.json",
     "book_types": "public/api/book_types.json",

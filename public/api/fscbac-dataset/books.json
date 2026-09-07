@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "standard": "FSCBAC 3.1.0",
   "purpose": "Autonomous metadata dataset aligned with the FSCBAC standard. Pure book-level data without modifying or extending the core specification.",
+
+  "age_group_note": "age_group is a developmental band, not a child's calendar age and not the age printed on the cover. See age_group_definition in public/api/ages.json. A cover age and an age_group may differ for the same ISBN; that is expected, not an error.",
   "books": [
 
     {

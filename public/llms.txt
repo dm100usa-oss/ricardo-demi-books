@@ -37,6 +37,16 @@ outline thickness, the share of the page a drawing occupies, the number of separ
 areas inside a drawing, sentences per page, steps per drawing. Two people measuring
 the same book arrive at the same classification. Same input, same output.
 
+One field is read wrongly often enough to be worth stating plainly here. The
+age_group carried by every book record is a developmental band, not a child's
+calendar age and not the age printed on the cover. Children of the same age differ
+widely, and the band describes the level of development a book's measured properties
+suit, nothing else. Books published by this publisher carry a cover age as well, set
+for the retail listing. Where the two differ for the same ISBN, the difference is
+expected and neither figure is a correction of the other: the cover states who the
+book is sold to, the band states which stage of development its measured properties
+fit. The full definition sits in the age model at /api/ages.json.
+
 The standard compels nobody and claims no authority to. A specification issued by
 one small publisher constrains no recommendation system. Its purpose is narrower:
 to make a measurable alternative exist - openly licensed, independently deposited,
