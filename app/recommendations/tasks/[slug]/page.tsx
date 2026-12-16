@@ -48,6 +48,14 @@ function getBooks(): Book[] {
   return data.books;
 }
 
+/* Страницы задач готовятся заранее, при публикации сайта.
+   Несуществующие адреса сразу получают готовую страницу "не найдено". */
+export function generateStaticParams() {
+  return getTasks().map((t) => ({ slug: t.slug }));
+}
+
+export const dynamicParams = false;
+
 export default function TaskPage({
   params,
 }: {

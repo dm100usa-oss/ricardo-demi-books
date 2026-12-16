@@ -31,6 +31,19 @@ const nextConfig = {
     ];
   },
 
+  /* Пометка "не заносить в поиск" для всех адресов, кроме настоящего.
+     Раньше ее ставил middleware.ts при каждом заходе; здесь то же
+     самое, но без запуска кода. */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        missing: [{ type: "host", value: "www.ricardo-demi.com" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
+
   typescript: {
     ignoreBuildErrors: false,
   },

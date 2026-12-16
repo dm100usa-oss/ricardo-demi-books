@@ -1,10 +1,7 @@
 import "./globals.css";
 import React from "react";
 import SiteSchema from "./components/SiteSchema";
-import { headers } from "next/headers";
-import Masthead from "./components/Masthead";
-import Footer from "./components/Footer";
-import FooterES from "./components/FooterES";
+import SiteShell from "./components/SiteShell";
 
 /* Каркас не задает канонический адрес.
 
@@ -34,13 +31,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = headers().get("x-pathname") || "/";
-  const isES = pathname === "/es" || pathname.startsWith("/es/");
-  const lang = isES ? "es" : "en";
-
+  /* Язык страницы теперь определяет SiteShell по адресу страницы.
+     Раньше каркас узнавал адрес у сервера при каждом заходе, и из-за
+     этого сайт собирал каждую страницу заново, расходуя лимит Vercel.
+     Теперь все страницы готовятся один раз, при публикации. */
   return (
-    <html lang={lang}>
-      <head>
+    <SiteShell
+      head={
+        <>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="author" content="Ricardo Demi" />
 
@@ -92,14 +90,10 @@ export default function RootLayout({
           data-cf-beacon='{"token": "0a2c9e4a59fb4c859f3d5d3c9ddc24f1"}'
         ></script>
         <SiteSchema />
-      </head>
-
-      <body>
-        <Masthead lang={lang} />
-
-        {children}
-        {isES ? <FooterES /> : <Footer />}
-      </body>
-    </html>
+        </>
+      }
+    >
+      {children}
+    </SiteShell>
   );
 }
